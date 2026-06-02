@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, highly interactive, and beautiful Todo Application with category filtering, priorities, dynamic analytics, and local storage support.">
+    <meta name="keywords" content="todo, task manager, vanilla javascript, modern css, productivity, local storage">
+    <meta name="author" content="Premium Apps">
+    
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Premium Todo - Smart Task Planner">
+    <meta property="og:description" content="Organize your day with smooth transitions, category analysis, and elegant glassmorphic interfaces.">
+    <meta property="og:type" content="website">
+
+    <title>Premium Task Planner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Primary Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Decorative Elements -->
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- APP HEADER -->
+        <header class="app-header">
+            <div class="header-main">
+                <div class="header-title-group">
+                    <span class="header-pretitle" id="current-date">Tuesday, May 26</span>
+                    <h1 class="header-title">Task Planner</h1>
+                </div>
+                <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle dark/light mode">
+                    <!-- Sun Icon (Visible in dark theme) -->
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <!-- Moon Icon (Visible in light theme) -->
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- ANALYTICS CARD -->
+            <div class="analytics-card" id="analytics-panel">
+                <div class="analytics-info">
+                    <div class="analytics-text">
+                        <span class="analytics-title">Daily Progress</span>
+                        <span class="analytics-subtitle" id="progress-text">0 of 0 tasks completed</span>
+                    </div>
+                    <div class="analytics-percentage" id="progress-percent">0%</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- TASK CREATION FORM -->
+        <section class="creator-section">
+            <form id="todo-form" class="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todo-input" class="todo-input" placeholder="What needs to be accomplished?" required autocomplete="off" aria-label="New task name">
+                    <span class="focus-border"></span>
+                </div>
+                
+                <div class="selectors-row">
+                    <!-- Category Select -->
+                    <div class="select-wrapper">
+                        <label for="category-select" class="sr-only">Category</label>
+                        <select id="category-select" class="custom-select" aria-label="Task category">
+                            <option value="work">💼 Work</option>
+                            <option value="personal" selected>👤 Personal</option>
+                            <option value="wellness">🧘 Wellness</option>
+                            <option value="shopping">🛒 Shopping</option>
+                        </select>
+                    </div>
+
+                    <!-- Priority Select -->
+                    <div class="select-wrapper">
+                        <label for="priority-select" class="sr-only">Priority</label>
+                        <select id="priority-select" class="custom-select" aria-label="Task priority">
+                            <option value="low">🟢 Low</option>
+                            <option value="medium" selected>🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="add-task-btn" class="btn-submit" aria-label="Add task">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                            <path d="M5 12h14"></path>
+                            <path d="M12 5v14"></path>
+                        </svg>
+                        <span>Add Task</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- FILTERS & CONTROLS -->
+        <section class="controls-section">
+            <!-- Search Input -->
+            <div class="search-bar">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search tasks..." aria-label="Search through task list">
+                <button id="search-clear-btn" class="search-clear" aria-label="Clear search input" style="display: none;">&times;</button>
+            </div>
+
+            <!-- Tab Filters -->
+            <div class="filters-container">
+                <!-- Status Filters -->
+                <div class="filter-group-wrapper">
+                    <span class="filter-label">Status</span>
+                    <div class="filter-tabs" id="status-filters" role="tablist">
+                        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button class="filter-tab" data-filter="active" role="tab" aria-selected="false">Active</button>
+                        <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filter-group-wrapper">
+                    <span class="filter-label">Category</span>
+                    <div class="filter-tabs" id="category-filters" role="tablist">
+                        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button class="filter-tab" data-filter="work" role="tab" aria-selected="false">💼 Work</button>
+                        <button class="filter-tab" data-filter="personal" role="tab" aria-selected="false">👤 Personal</button>
+                        <button class="filter-tab" data-filter="wellness" role="tab" aria-selected="false">🧘 Wellness</button>
+                        <button class="filter-tab" data-filter="shopping" role="tab" aria-selected="false">🛒 Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS LIST SECTION -->
+        <main class="tasks-section">
+            <div id="task-list" class="task-list">
+                <!-- Task cards will be dynamically injected here via JS -->
+            </div>
+
+            <!-- EMPTY STATE DESIGN -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-illustration">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="empty-title">All tasks completed!</h3>
+                <p class="empty-description">Enjoy your free time, or create a new task above to outline your plans.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Core Javascript Entrypoint -->
+    <script src="app.js"></script>
+</body>
+</html>
